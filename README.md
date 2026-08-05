@@ -6,6 +6,9 @@ An end-to-end analytics case study (SQL + Python) investigating how the **daily 
 
 > How does daily application volume influence the daily average approval time for Toronto building permits, and how is this relationship affected across the seasons of the year?
 
+![Volume vs approval days by season](assets/volume-vs-approval-by-season.png)
+*log(Volume) vs. log(Approval Days) with per-season regression lines. The slopes are positive but shallow — a real but weak relationship, slightly steeper in Fall.*
+
 ## Hypotheses
 
 - **H1 — Volume ↔ approval time:** higher daily volumes are associated with longer approval times.
@@ -36,10 +39,14 @@ Sourced from Toronto's open building-permit records, queried and aggregated with
 
 **Recommendation:** authorities should use seasonal volume patterns (Summer/Spring peak) for staff scheduling and resource allocation, and collect richer daily-level predictors to improve modeling.
 
+![Monthly mean approval days over time](assets/approval-days-timeseries.png)
+*Monthly mean approval days (1985–2025). High early-period volatility settles over time, with recurring spikes that motivate the seasonal analysis.*
+
 ## Repository structure
 
 ```
 toronto-building-permits-analysis/
+├── assets/                          # Figures used in this README
 ├── src/
 │   ├── main.py                      # Analysis entry point
 │   └── permit_analysis/             # Reusable analysis package
