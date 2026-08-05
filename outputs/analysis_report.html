@@ -1,0 +1,548 @@
+
+    <html>
+    <head>
+        <title>Permit Analysis Report</title>
+        <meta charset="utf-8">
+        <style>
+            body { font-family: 'Segoe UI', sans-serif; margin: 20px; }
+            h1, h2 { color: #003366; }
+            pre {
+                background: #f4f4f4;
+                padding: 10px;
+                border-radius: 5px;
+                white-space: pre-wrap;
+                border: 1px solid #ccc;
+            }
+            img {
+                max-width: 95%;
+                margin: 15px auto;
+                display: block;
+                border: 1px solid #ccc;
+                border-radius: 8px;
+                box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            }
+            .summary { border: 1px solid #ccc; padding: 10px; border-radius: 5px; }
+            .timestamp { color: gray; font-size: 0.9em; }
+        </style>
+    </head>
+    <body>
+        <h1>Permit Analysis Report</h1>
+        <p class="timestamp">Generated on 2025-11-23 21:16:15</p>
+
+        <div class="summary">
+            <h2>Summary</h2>
+            <p>Original rows: 6354<br>
+               Clean rows: 5988<br>
+               Removed: 366 (5.76%)</p>
+        </div>
+
+        <h2>Detailed Log</h2>
+        <pre>======================================================================
+                    PERMIT ANALYSIS
+======================================================================
+
+======================================================================
+[STEP 1] LOADING DATA
+======================================================================
+Individual daily data loaded:
+Rows: 6354
+Name Cols: ['Year', 'Month', 'Day', 'season', 'volume', 'approval_days']
+Individual permit data loaded:
+Rows: 28623
+Name Cols: ['permit_num', 'application_date', 'issued_date', 'Year', 'Month', 'season', 'approval_days', 'status_name']
+Daily data loaded: 6354 rows, 6 columns
+Permits data loaded: 28623 rows
+
+Daily data columns: ['Year', 'Month', 'Day', 'season', 'volume', 'approval_days']
+Permits data columns: ['permit_num', 'application_date', 'issued_date', 'Year', 'Month', 'season', 'approval_days', 'status_name']
+
+======================================================================
+[STEP 2] MISSING VALUES ANALYSIS
+======================================================================
+
+Percentage of missing values for df_permits:
+issued_date         9.67
+approval_days       9.67
+application_date    0.00
+permit_num          0.00
+Year                0.00
+Month               0.00
+season              0.00
+status_name         0.00
+dtype: float64
+
+Status for missing approval_days:
+ status_name
+Issuance Pending          508
+Examiner'S Notice Sent    422
+Under Review              374
+Application On Hold       367
+Notice Sent               262
+Not Started               226
+Refusal Notice            183
+Response Received         118
+Closed                     76
+Application Acceptable     67
+Pending Cancellation       41
+Ready For Issuance         33
+Application Received       19
+Applicable Law Pending     17
+Application Withdrawn      11
+Abandoned                  11
+Re-Examined                10
+Plan Review Complete        6
+Agreement In Progress       4
+Forwarded For Issuance      3
+Revised                     3
+Inspection                  3
+Revision Issued             1
+Permit Issued               1
+Not Accepted                1
+File Closed                 1
+Name: count, dtype: int64 
+
+
+Clean permits dataframe info:
+<class 'pandas.core.frame.DataFrame'>
+Index: 25855 entries, 32 to 28622
+Data columns (total 8 columns):
+ #   Column            Non-Null Count  Dtype  
+---  ------            --------------  -----  
+ 0   permit_num        25855 non-null  object 
+ 1   application_date  25855 non-null  object 
+ 2   issued_date       25855 non-null  object 
+ 3   Year              25855 non-null  int64  
+ 4   Month             25855 non-null  int64  
+ 5   season            25855 non-null  object 
+ 6   approval_days     25855 non-null  float64
+ 7   status_name       25855 non-null  object 
+dtypes: float64(1), int64(2), object(5)
+memory usage: 1.8+ MB
+None
+
+Percentage of missing values for df_daily:
+Year             0.0
+Month            0.0
+Day              0.0
+season           0.0
+volume           0.0
+approval_days    0.0
+dtype: float64
+
+
+Missing values in PERMITS data:
+    issued_date: 9.67%
+    approval_days: 9.67%
+
+======================================================================
+[STEP 3] DUPLICATES & INCONSISTENCIES
+======================================================================
+There are 0 duplicated rows
+There are 0 duplicated rows
+There are 3 observations with incorrect data
+The new length of the dataset is 25852 observations
+Clean permits data: 25852 rows
+
+======================================================================
+[STEP 4] DESCRIPTIVE STATISTICS
+======================================================================
+
+Overall Statistics
+
+Volume:
+count    6354.00
+mean        4.07
+std         6.34
+min         1.00
+25%         2.00
+50%         3.00
+75%         5.00
+max       323.00
+Name: volume, dtype: float64
+
+Approval Days:
+count    6354.00
+mean       85.36
+std       164.86
+min         0.00
+25%        20.00
+50%        37.25
+75%        78.96
+max      3230.50
+Name: approval_days, dtype: float64
+
+Statistics by Season
+
+Volume by Season:
+        volume                                       
+         count  mean   std  min  25%  50%  75%    max
+season                                               
+FALL    1541.0  3.60  3.29  1.0  1.0  3.0  5.0   51.0
+SPRING  1668.0  4.33  5.72  1.0  2.0  3.0  5.0   89.0
+SUMMER  1699.0  4.47  9.49  1.0  2.0  3.0  5.0  323.0
+WINTER  1446.0  3.80  4.58  1.0  1.0  3.0  5.0   66.0
+
+
+Approval_days by Season:
+       approval_days                                                  
+               count   mean     std  min    25%    50%    75%      max
+season                                                                
+FALL          1541.0  89.05  160.96  0.0  19.80  37.29  79.25  2289.00
+SPRING        1668.0  82.51  155.40  0.0  21.00  38.26  80.08  2819.00
+SUMMER        1699.0  87.35  184.45  0.0  19.42  37.00  78.00  3230.50
+WINTER        1446.0  82.37  154.95  0.0  20.00  36.59  78.21  1958.29
+
+
+
+======================================================================
+[STEP 5] OUTLIER DETECTION (IQR METHOD)
+======================================================================
+METHOD: IQR (Interquartile Range)
+
+VARIABLE: volume
+
+Sample size: 6354
+Mean: 4.0686 | Median: 3.0000 | Std: 6.3371
+
+Quartiles: Q1=2.0000 | Q2=3.0000 | Q3=5.0000 | IQR=3.0000
+Mild bounds: [-2.5000, 9.5000]
+Extreme bounds: [-7.0000, 14.0000]
+
+Mild outliers: 366 (5.76%)
+Extreme outliers: 101 (1.59%)
+VARIABLE: approval_days
+
+Sample size: 6354
+Mean: 85.3580 | Median: 37.2500 | Std: 164.8606
+
+Quartiles: Q1=20.0000 | Q2=37.2500 | Q3=78.9583 | IQR=58.9583
+Mild bounds: [-68.4375, 167.3958]
+Extreme bounds: [-156.8750, 255.8333]
+
+Mild outliers: 735 (11.57%)
+Extreme outliers: 440 (6.92%)
+
+======================================================================
+
+[STEP 6] LOG TRANSFORMATION
+======================================================================
+
+STEP 1: LOG1P TRANSFORMATION
+Transformation log1p applied to volume
+Transformation log1p applied to approval_days
+
+STEP 2: RECHECK OUTLIERS
+METHOD: IQR (Interquartile Range)
+
+VARIABLE: volume_log
+
+Sample size: 6354
+Mean: 1.4080 | Median: 1.3863 | Std: 0.5896
+
+Quartiles: Q1=1.0986 | Q2=1.3863 | Q3=1.7918 | IQR=0.6931
+Mild bounds: [0.0589, 2.8315]
+Extreme bounds: [-0.9808, 3.8712]
+
+Mild outliers: 83 (1.31%)
+Extreme outliers: 20 (0.31%)
+VARIABLE: approval_days_log
+
+Sample size: 6354
+Mean: 3.6915 | Median: 3.6441 | Std: 1.2289
+
+Quartiles: Q1=3.0445 | Q2=3.6441 | Q3=4.3815 | IQR=1.3370
+Mild bounds: [1.0390, 6.3870]
+Extreme bounds: [-0.9664, 8.3925]
+
+Mild outliers: 295 (4.64%)
+Extreme outliers: 0 (0.00%)
+
+======================================================================
+
+[STEP 7] REMOVE OUTLIERS
+======================================================================
+
+Processing column: volume_log
+Q1: 1.0986
+Q3: 1.7918
+IQR: 0.6931
+Lower bound: 0.0589
+Upper bound: 2.8315
+
+Processing column: approval_days_log
+Q1: 3.0445
+Q3: 4.3815
+IQR: 1.3370
+Lower bound: 1.0390
+Upper bound: 6.3870
+
+Final dataset size after outlier removal: 5988
+Removed 366 rows (5.76%)
+ENTRO 2
+
+======================================================================
+
+[STEP 8] NORMALITY TESTS (CLEAN DATA)
+======================================================================
+
+Normality Test Summary:
+
+VOLUME_LOG
+  K² Statistic: 648.6478280387769
+  p-value: 1.4057684500019607e-141
+  Skewness: 0.2778146615950778
+  Interpretation: Not normal (p < 0.05)
+  Skew Description: Almost symmetric
+
+APPROVAL_DAYS_LOG
+  K² Statistic: 38.87139606997708
+  p-value: 3.623961635731418e-09
+  Skewness: 0.19906213713804752
+  Interpretation: Not normal (p < 0.05)
+  Skew Description: Almost symmetric
+
+======================================================================
+
+[STEP 9] H1: CORRELATION (CLEAN DATA)
+======================================================================
+Spearman correlation: r = 0.1829, p = 0.000000 ***
+
+--- HYPOTHESIS 1 DECISION ---
+REJECT H₁₀: Significant positive relationship exists
+Evidence: rh0 = 0.1829, p = 0.000000, p < 0.05
+Conclusion: Higher application volumes are associated with longer approval times
+
+======================================================================
+
+[STEP 10] H2: CORRELATION (CLEAN DATA)
+======================================================================
+Season: FALL
+Spearman rho = 0.2081, p = 9.857576213685836e-16
+There is a significant relationship
+
+Season: SPRING
+Spearman rho = 0.1791, p = 8.730589919631763e-13
+There is a significant relationship
+
+Season: SUMMER
+Spearman rho = 0.1713, p = 6.077672580510764e-12
+There is a significant relationship
+
+Season: WINTER
+Spearman rho = 0.1681, p = 3.907662024527791e-10
+There is a significant relationship
+
+
+======================================================================
+FINAL SUMMARY REPORT
+======================================================================
+Original Data: 6354 rows
+Clean Data: 5988 rows
+Removed: 366 (5.76%)
+
+======================================================================
+GLOBAL MODEL
+======================================================================
+Train size: 4191, Test size: 1797
+
+--- GLOBAL SPEARMAN (TRAIN, log–log) ---
+
+--- SPEARMAN CORRELATION (TRAIN, log–log) ---
+Spearman rho (train): 0.1745
+p-value:              5.2865e-30
+
+--- GLOBAL LINEAR REGRESSION (TRAIN, log–log) ---
+
+--- LINEAR REGRESSION (TRAIN, log–log) ---
+Intercept (beta0): 3.2507
+Slope     (beta1): 0.3314
+
+--- MODEL PERFORMANCE (log scale) ---
+
+TRAIN performance:
+  MSE:  0.9641
+  RMSE: 0.9819
+  R²:   0.0318
+
+TEST performance:
+  MSE:  0.9973
+  RMSE: 0.9987
+  R²:   0.0375
+  Actual values (first 10):    [4.97749966 3.36153097 3.95124372 1.38629436 4.06617311 3.62434093
+ 3.0665029  4.10676708 3.11351531 4.6298628 ]
+  Predicted values (first 10): [4.01364445 3.8954569  3.48034227 3.48034227 3.71002302 3.6146969
+ 4.16938451 3.78396371 3.97873227 3.6146969 ]
+
+============================================================
+SEASON: FALL
+============================================================
+Season FALL N: 1458
+Train size: 1020, Test size: 438
+
+Spearman (TRAIN, FALL):
+
+--- SPEARMAN CORRELATION (TRAIN, log–log) ---
+Spearman rho (train): 0.2067
+p-value:              2.6135e-11
+
+Linear Regression (TRAIN, FALL):
+
+--- LINEAR REGRESSION (TRAIN, log–log) ---
+Intercept (beta0): 3.1595
+Slope     (beta1): 0.4088
+
+--- MODEL PERFORMANCE (log scale) ---
+
+TRAIN performance:
+  MSE:  1.0419
+  RMSE: 1.0207
+  R²:   0.0418
+
+TEST performance:
+  MSE:  1.1163
+  RMSE: 1.0566
+  R²:   0.0500
+  Actual values (first 10):    [3.44201938 4.52178858 2.19722458 3.09104245 4.27666612 4.47836924
+ 3.49144324 3.09104245 2.58399755 3.40119738]
+  Predicted values (first 10): [3.81741166 3.44284975 3.44284975 3.7261949  3.44284975 4.17528633
+ 3.954955   3.44284975 3.81741166 3.81741166]
+
+============================================================
+SEASON: SPRING
+============================================================
+Season SPRING N: 1570
+Train size: 1099, Test size: 471
+
+Spearman (TRAIN, SPRING):
+
+--- SPEARMAN CORRELATION (TRAIN, log–log) ---
+Spearman rho (train): 0.1852
+p-value:              6.1936e-10
+
+Linear Regression (TRAIN, SPRING):
+
+--- LINEAR REGRESSION (TRAIN, log–log) ---
+Intercept (beta0): 3.2391
+Slope     (beta1): 0.3447
+
+--- MODEL PERFORMANCE (log scale) ---
+
+TRAIN performance:
+  MSE:  0.9180
+  RMSE: 0.9581
+  R²:   0.0358
+
+TEST performance:
+  MSE:  0.9109
+  RMSE: 0.9544
+  R²:   0.0249
+  Actual values (first 10):    [3.39282913 3.02852371 3.61271899 3.51154544 3.52636052 6.25126148
+ 3.8286414  5.20455599 3.44112938 2.39789527]
+  Predicted values (first 10): [3.79381791 3.71690634 4.19472464 3.79381791 3.47799719 4.03272706
+ 3.71690634 4.06557791 4.03272706 3.47799719]
+
+============================================================
+SEASON: SUMMER
+============================================================
+Season SUMMER N: 1591
+Train size: 1113, Test size: 478
+
+Spearman (TRAIN, SUMMER):
+
+--- SPEARMAN CORRELATION (TRAIN, log–log) ---
+Spearman rho (train): 0.1647
+p-value:              3.2851e-08
+
+Linear Regression (TRAIN, SUMMER):
+
+--- LINEAR REGRESSION (TRAIN, log–log) ---
+Intercept (beta0): 3.2678
+Slope     (beta1): 0.3075
+
+--- MODEL PERFORMANCE (log scale) ---
+
+TRAIN performance:
+  MSE:  0.9464
+  RMSE: 0.9729
+  R²:   0.0287
+
+TEST performance:
+  MSE:  0.9738
+  RMSE: 0.9868
+  R²:   0.0352
+  Actual values (first 10):    [3.54095932 5.0288026  3.10714394 2.56494936 2.30258509 3.98898405
+ 5.31320598 4.13249579 3.97781075 5.44673737]
+  Predicted values (first 10): [3.86610414 3.76265066 4.10043564 3.4809232  3.4809232  3.69404179
+ 3.60558958 3.86610414 3.81870818 3.60558958]
+
+============================================================
+SEASON: WINTER
+============================================================
+Season WINTER N: 1369
+Train size: 958, Test size: 411
+
+Spearman (TRAIN, WINTER):
+
+--- SPEARMAN CORRELATION (TRAIN, log–log) ---
+Spearman rho (train): 0.1941
+p-value:              1.3824e-09
+
+Linear Regression (TRAIN, WINTER):
+
+--- LINEAR REGRESSION (TRAIN, log–log) ---
+Intercept (beta0): 3.2000
+Slope     (beta1): 0.3539
+
+--- MODEL PERFORMANCE (log scale) ---
+
+TRAIN performance:
+  MSE:  0.9751
+  RMSE: 0.9875
+  R²:   0.0355
+
+TEST performance:
+  MSE:  0.9412
+  RMSE: 0.9702
+  R²:   -0.0083
+  Actual values (first 10):    [3.13549422 2.04769284 5.26009615 4.22244456 3.81771233 3.55534806
+ 3.11104114 3.36729583 4.12713439 3.6323091 ]
+  Predicted values (first 10): [3.44527465 3.76953931 3.58876405 3.8340608  3.9775502  3.76953931
+ 4.01483606 3.44527465 3.44527465 3.8340608 ]
+
+=== SEASONAL SUMMARY ===
+   season  n_days  spearman_rho_train  spearman_p_train  ...  train_r2  test_mse  test_rmse   test_r2
+0    FALL    1458            0.206742      2.613492e-11  ...  0.041811  1.116328   1.056564  0.049989
+1  SPRING    1570            0.185177      6.193640e-10  ...  0.035808  0.910851   0.954385  0.024858
+2  SUMMER    1591            0.164678      3.285102e-08  ...  0.028678  0.973846   0.986836  0.035159
+3  WINTER    1369            0.194099      1.382363e-09  ...  0.035516  0.941196   0.970152 -0.008313
+
+[4 rows x 12 columns]
+</pre>
+
+        <h2>Generated Figures</h2>
+    <img src="analysis_plots/plot_001.png" alt="plot_001.png">
+<img src="analysis_plots/plot_002.png" alt="plot_002.png">
+<img src="analysis_plots/plot_003.png" alt="plot_003.png">
+<img src="analysis_plots/plot_004.png" alt="plot_004.png">
+<img src="analysis_plots/plot_005.png" alt="plot_005.png">
+<img src="analysis_plots/plot_006.png" alt="plot_006.png">
+<img src="analysis_plots/plot_007.png" alt="plot_007.png">
+<img src="analysis_plots/plot_008.png" alt="plot_008.png">
+<img src="analysis_plots/plot_009.png" alt="plot_009.png">
+<img src="analysis_plots/plot_010.png" alt="plot_010.png">
+<img src="analysis_plots/plot_011.png" alt="plot_011.png">
+<img src="analysis_plots/plot_012.png" alt="plot_012.png">
+<img src="analysis_plots/plot_013.png" alt="plot_013.png">
+<img src="analysis_plots/plot_014.png" alt="plot_014.png">
+<img src="analysis_plots/plot_015.png" alt="plot_015.png">
+<img src="analysis_plots/plot_016.png" alt="plot_016.png">
+<img src="analysis_plots/plot_017.png" alt="plot_017.png">
+<img src="analysis_plots/plot_018.png" alt="plot_018.png">
+<img src="analysis_plots/plot_019.png" alt="plot_019.png">
+<img src="analysis_plots/plot_020.png" alt="plot_020.png">
+<img src="analysis_plots/plot_021.png" alt="plot_021.png">
+<img src="analysis_plots/plot_022.png" alt="plot_022.png">
+
+    </body>
+    </html>
+    
